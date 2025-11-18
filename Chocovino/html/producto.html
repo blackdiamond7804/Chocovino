@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chocovino - Detalles</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<section class="producto-detalle-section">
+    <div class="detalle-wrapper">
+
+        <!-- PANEL IZQUIERDO: IMAGEN GRANDE -->
+        <div class="detalle-imagen-container">
+            <img src="../resources/choco.png" alt="Chocovino" class="detalle-imagen" />
+        </div>
+
+        <!-- PANEL DERECHO: INFORMACIÓN -->
+        <div class="detalle-info">
+
+            <h1 class="detalle-nombre">Chocovino Premium</h1>
+
+            <p class="detalle-desc">
+                Una mezcla fina de cacao premium y vino artesanal, diseñada para quienes buscan una experiencia
+                elegante, intensa y memorable. Cada sorbo es una combinación perfecta de dulzura, carácter
+                y sofisticación.
+            </p>
+
+            <div class="detalle-precio">$12.99</div>
+
+            <button class="btn-dorado" onclick="mostrarQR()">Comprar ahora</button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MODAL QR -->
+<div id="qrModal" class="qr-modal">
+    <div class="qr-modal-content">
+
+        <h2 class="qr-titulo">CÓDIGO QR DEUNA</h2>
+
+        <img src="../resources/qr.jpeg" alt="Código QR" class="qr-img">
+
+        <p class="qr-texto">Escanea el código para completar tu compra.</p>
+
+        <button class="qr-cerrar-btn" onclick="cerrarQR()">Cerrar</button>
+
+    </div>
+</div>
+
+<script>
+function mostrarQR() {
+    document.getElementById("qrModal").style.display = "flex";
+}
+
+function cerrarQR() {
+    document.getElementById("qrModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

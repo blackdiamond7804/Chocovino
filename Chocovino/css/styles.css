@@ -1,0 +1,561 @@
+/* =========================================
+   PALETA
+========================================= */
+:root {
+    --morado: #3C0066;
+    --morado-oscuro: #210038;
+    --dorado: #CFA34E;
+    --dorado-claro: #E3C27D;
+    --crema: #F3E9D2;
+    --vino-oscuro: #12001f;
+    --negro-trans: rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+body {
+    background: var(--vino-oscuro);
+    color: var(--crema);
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+section {
+    position: relative;
+}
+
+/* =========================================
+   NAVBAR PREMIUM CHOCOVINO
+========================================= */
+.chocovino-navbar {
+    background: rgba(22, 0, 40, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(207,163,78,0.4);
+    padding: 8px 0; /* más delgado, elegante */
+}
+
+/* Logo */
+.logo-img {
+    height: 70px; /* ANTES era gigante */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Texto "Chocovino" */
+.brand-text {
+    color: var(--dorado);
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: 10px;
+}
+
+/* Links del menú */
+.nav-link {
+    color: var(--crema);
+    font-weight: 500;
+    margin-left: 20px;
+    font-size: 1.1rem;
+    padding: 6px 8px;
+    transition: 0.3s ease;
+}
+
+/* Hover Dorado */
+.nav-link:hover,
+.nav-link.active {
+    color: var(--dorado-claro);
+    text-shadow: 0 0 10px var(--dorado);
+}
+
+/* Fix del menú para que no baje ni se vea chueco */
+.navbar-nav .nav-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Toggler (ícono hamburguesa dorado) */
+.custom-toggler {
+    border-color: var(--dorado);
+}
+
+.custom-toggler .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(207,163,78, 0.9)' stroke-width='3' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   HERO (DISEÑO NUEVO)
+========================================= */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(
+        rgba(18,0,31,0.8),
+        rgba(18,0,31,0.8)
+    ),
+    url('../resources/bg-vino.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* brillo dorado animado */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(207,163,78,0.14), transparent 70%);
+    animation: glow 6s infinite alternate;
+    pointer-events: none;
+
+}
+
+@keyframes glow {
+    0%   { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.hero-title {
+    font-size: 4.8rem;
+    font-weight: 800;
+    color: var(--dorado);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 1.6rem;
+    margin-top: 10px;
+}
+
+.btn-dorado {
+    background: linear-gradient(45deg, var(--dorado), var(--dorado-claro));
+    color: var(--vino-oscuro);
+    padding: 12px 35px;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    transition: .3s;
+    box-shadow: 0 0 20px rgba(207,163,78,0.4);
+}
+
+.btn-dorado:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(207,163,78,0.7);
+}
+
+/* =========================================
+   DESTACADOS (NUEVO DISEÑO)
+========================================= */
+.destacados {
+    padding: 120px 0;
+    background: linear-gradient(180deg, var(--morado-oscuro), var(--vino-oscuro));
+    position: relative;
+}
+
+/* divisor curvo */
+.destacados::before {
+    content:"";
+    position:absolute;
+    top:-80px;
+    left:0;
+    width:100%;
+    height:80px;
+    background:url('https://svgur.com/i/15ws.svg') no-repeat center;
+    background-size: cover;
+}
+
+.destacado-item {
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(207,163,78,0.4);
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    transition: .4s;
+}
+
+.destacado-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--dorado);
+    box-shadow: 0 0 25px rgba(207,163,78,0.6);
+}
+
+.destacado-title {
+    color: var(--dorado);
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.destacado-text {
+    color: var(--crema);
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   ACERCA (DISEÑO DIAGONAL PREMIUM)
+========================================= */
+.acerca-section {
+    padding: 150px 0;
+    background: var(--vino-oscuro);
+}
+
+.acerca-section .row {
+    position: relative;
+}
+
+.acerca-section::before {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background: linear-gradient(120deg, rgba(207,163,78,0.07), transparent 60%);
+    transform: skewY(-4deg);
+}
+
+.acerca-section img {
+    border: 4px solid var(--dorado);
+    border-radius: 20px;
+    transform: rotate(-2deg);
+    box-shadow: 0 0 30px rgba(207,163,78,0.4);
+    max-width: 60%;
+    margin: 0 auto;
+    display: block;
+}
+
+/* =========================================
+   SOBRE NOSOTROS (PATRÓN ELEGANTE)
+========================================= */
+.sobre-section {
+    padding: 140px 0;
+    background: url('https://www.transparenttextures.com/patterns/asfalt-light.png'),
+                var(--morado);
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--dorado);
+    text-shadow: 0 0 10px rgba(207,163,78,0.5);
+}
+
+.about-img {
+    max-width: 70%;   /* Ajusta el tamaño */
+    display: block;
+    margin: 0 auto;   /* Centra en pantallas pequeñas */
+}
+
+/* Alineación hermosa del título */
+.titulo-lateral {
+    font-size: 3rem;
+    text-align: left;
+    line-height: 1.1;
+}
+
+/* Ajuste de layout responsivo */
+@media (max-width: 768px) {
+    .titulo-lateral {
+        text-align: center;
+    }
+    .about-img {
+        max-width: 60%;
+        margin-top: 20px;
+    }
+}
+
+/* =========================================
+   MISIÓN & VISIÓN (NUEVO GLASS NEÓN GOLD)
+========================================= */
+.mision-section,
+.vision-section {
+    padding: 150px 0;
+    background: radial-gradient(circle at top, var(--morado), var(--vino-oscuro));
+}
+
+.mision-card,
+.vision-card {
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--dorado);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(207,163,78,0.3);
+    transition:.4s;
+}
+
+.mision-card:hover,
+.vision-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(207,163,78,0.6);
+}
+
+/* Texto dentro de Misión y Visión */
+.mision-card p,
+.vision-card p {
+    color: var(--crema) !important;
+}
+
+/* Títulos */
+.mision-card h2,
+.vision-card h2 {
+    color: var(--dorado) !important;
+}
+
+/* Sección unificada */
+.misionvision-section {
+    padding: 160px 0;
+    background: radial-gradient(circle at top, var(--morado), var(--vino-oscuro));
+}
+
+/* Tarjetas rectangulares verticales */
+.mision-card,
+.vision-card {
+    height: 100%;
+    min-height: 350px;
+    padding: 40px 30px;
+    border-radius: 18px;
+    border: 1px solid var(--dorado);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(207,163,78,0.3);
+    transition: 0.4s;
+}
+
+/* Hover premium */
+.mision-card:hover,
+.vision-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 45px rgba(207,163,78,0.6);
+}
+
+/* Colorear textos */
+.mision-card p,
+.vision-card p {
+    color: var(--crema) !important;
+}
+
+.mision-card h2,
+.vision-card h2 {
+    color: var(--dorado) !important;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .col-md-5 {
+        margin-bottom: 30px;
+    }
+}
+
+/* =========================================
+   SUAVIZACIÓN GLOBAL
+========================================= */
+* { transition: all .25s ease; }
+
+.productos-section {
+    padding: 150px 0;
+    background: var(--vino-oscuro);
+}
+
+.producto-card {
+    width: 260px;                 /* ancho fijo */
+    height: 420px;                /* tarjeta vertical */
+    padding: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--dorado);
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+    margin: 0 auto;               /* centrar */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.producto-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(207,163,78,0.6);
+}
+
+.producto-img {
+    width: 70%;                   /* más pequeña */
+    height: 230px;                /* tamaño controlado */
+    object-fit: contain;          /* sin deformación */
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.producto-nombre {
+    color: var(--dorado);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* producto.html */
+/* SECCIÓN */
+.producto-detalle-section {
+    padding: 120px 0;
+    background: linear-gradient(135deg, var(--morado-oscuro) 40%, #2a1433 100%);
+    display: flex;
+    justify-content: center;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.detalle-wrapper {
+    width: 85%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    padding: 50px;
+    border-radius: 30px;
+    border: 1px solid rgba(207,163,78,0.28);
+    box-shadow: 0 0 50px rgba(207,163,78,0.25);
+}
+
+/* IMAGEN */
+.detalle-imagen-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detalle-imagen {
+    width: 85%;
+    max-width: 380px;
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(207,163,78,0.4);
+    transform: rotate(-2deg);
+    transition: 0.4s ease;
+}
+
+.detalle-imagen:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* INFORMACIÓN */
+.detalle-info {
+    padding-right: 20px;
+}
+
+.detalle-nombre {
+    font-size: 3rem;
+    color: var(--dorado);
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.detalle-desc {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--crema);
+    margin-bottom: 35px;
+}
+
+.detalle-precio {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--dorado-claro);
+    margin-bottom: 30px;
+}
+
+/* BOTÓN */
+.btn-dorado {
+    background: var(--dorado);
+    color: var(--vino-oscuro);
+    font-weight: 800;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1.1rem;
+    transition: 0.3s ease;
+}
+
+.btn-dorado:hover {
+    background: var(--dorado-claro);
+    transform: translateY(-4px);
+}
+
+/* MODAL QR */
+.qr-modal {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    background: rgba(20, 0, 30, 0.65);
+}
+
+/* CONTENIDO */
+.qr-modal-content {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(207,163,78,0.4);
+    box-shadow: 0 0 35px rgba(207,163,78,0.3);
+    padding: 40px 50px;
+    border-radius: 25px;
+    text-align: center;
+    animation: aparecer 0.3s ease;
+}
+
+/* TÍTULO */
+.qr-titulo {
+    font-size: 2rem;
+    color: var(--dorado);
+    margin-bottom: 25px;
+}
+
+/* IMAGEN QR */
+.qr-img {
+    width: 230px;
+    height: 230px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(207,163,78,0.25);
+}
+
+/* TEXTO ABAJO */
+.qr-texto {
+    color: var(--crema);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+/* BOTÓN */
+.qr-cerrar-btn {
+    background: var(--dorado);
+    color: var(--vino-oscuro);
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s;
+}
+
+.qr-cerrar-btn:hover {
+    background: var(--dorado-claro);
+    transform: scale(1.05);
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
